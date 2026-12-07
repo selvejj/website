@@ -17,9 +17,6 @@ Given the very early stage of the project, only a small set of features are supp
 
 * Only single repository projects are supported. If you have a project with multiple subdirectories, each with a jj
   repo, the behavior has not been tested.
-* Co-located repositories are not supported.
-* The `jj` binary MUST be in your PATH.
-* Individual files and selected hunks can be committed or left uncommitted.
 
 ## Settings dialog
 
@@ -40,6 +37,17 @@ Once you have imported the project, IntelliJ should automatically detect the rep
 ![Project identified as using Jujutsu](screenshots/vcs-identifier-tooltip.png)
 
 ![Project Directory Mappings identifying Jujutsu](screenshots/vcs-directory-mappings.png)
+
+### Co-located repositories
+
+Co-located repositories (containing both `.git` and `.jj`) are supported. Because IntelliJ may detect a co-located repository as Git by default, you can set the VCS on a per-project-root basis:
+
+1. Open `Settings -> Version Control -> Directory Mappings` (on macOS, `IntelliJ IDEA -> Settings -> Version Control -> Directory Mappings`, or press `Ctrl+Alt+S` / `Cmd+,`).
+2. Locate the row for the project root or directory you want to configure (if no subdirectories have been added, this is `<Project>`).
+3. Click the **VCS** column for that row and select **Jujutsu** from the list.
+4. Click **Apply** or **OK** to save the mapping.
+
+See the [IntelliJ IDEA documentation on changing VCS associations](https://www.jetbrains.com/help/idea/associating-a-directory-with-a-specific-version-control-system.html#select_VCS) for more details.
 
 ## Viewing the commit log
 

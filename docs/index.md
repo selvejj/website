@@ -4,7 +4,7 @@ Selvejj brings the powerful features of the [Jujutsu Version Control System](htt
 JetBrains IDEs (IntelliJ, PyCharm, and
 others). It hooks into native VCS integration so you can keep using the same interface as with Git.
 
-Selvejj treats `jj` repositories as first-class. You do not need co-located Git repositories.
+Selvejj treats `jj` repositories as first-class. Co-located Git repositories are supported, though not required.
 
 **Selvejj is currently in pre-release and far from feature complete.**
 
