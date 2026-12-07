@@ -36,8 +36,6 @@ Once you have imported the project, IntelliJ should automatically detect the rep
 
 ![Project identified as using Jujutsu](screenshots/vcs-identifier-tooltip.png)
 
-![Project Directory Mappings identifying Jujutsu](screenshots/vcs-directory-mappings.png)
-
 ### Co-located repositories
 
 Co-located repositories (containing both `.git` and `.jj`) are supported. Because IntelliJ may detect a co-located repository as Git by default, you can set the VCS on a per-project-root basis:
@@ -48,6 +46,8 @@ Co-located repositories (containing both `.git` and `.jj`) are supported. Becaus
 4. Click **Apply** or **OK** to save the mapping.
 
 See the [IntelliJ IDEA documentation on changing VCS associations](https://www.jetbrains.com/help/idea/associating-a-directory-with-a-specific-version-control-system.html#select_VCS) for more details.
+
+![Project Directory Mappings identifying Jujutsu](screenshots/vcs-directory-mappings.png)
 
 ## Viewing the commit log
 
