@@ -7,12 +7,11 @@ Screenshots on this page are from IntelliJ IDEA.
 
 ## Supported features
 
-Given the very early stage of the project, only a small set of features are supported.
-
-1. Ability to create new commits at the current parent of the working copy, including commits containing selected hunks.
-2. Ability to view the commit log and diffs from the commit log, including Change IDs, bookmarks, and diverging heads.
-3. Common Jujutsu actions directly from the commit log (`edit`, `new`, `describe`, `split`, `abandon`).
-4. View diffs of the current working copy.
+1. **jj-native commit log**: view diverging heads, Change IDs with shortest unique prefixes, bookmarks, `@` / `conflict` badges, toggleable highlighters (working copy, conflicts, dimmed immutable history), and per-parent diffs for merge commits.
+2. **Everyday Jujutsu actions in the log**: `edit`, `new` (including merge commits), non-modal `describe` (`F2`) for single or multiple commits with live diff, interactive `split`, and `abandon` — all with one-click Undo via `jj op restore`.
+3. **Interactive commit splitting**: two-pane Split Commit dialog with whole-file and per-hunk moving, `--parallel` sibling support, plus file-tree quick actions.
+4. **Working copy commits & rollback**: create new commits from whole files or selected hunks, view working-copy diffs, and rollback changes via `jj restore`.
+5. **Annotate (blame)**: view author, date, and Change ID in the editor gutter.
 
 ## Limitations
 
@@ -52,11 +51,16 @@ See the [IntelliJ IDEA documentation on changing VCS associations](https://www.j
 
 ## Viewing the commit log
 
-`View -> Tool Window -> Jujutsu` will show the commit log, including diverging heads, bookmarks, the `@` working-copy indicator, and a Change ID column with shortest unique prefixes highlighted.
+`View -> Tool Window -> Jujutsu` opens IntelliJ's VCS Log enriched with Jujutsu's visual language:
+
+* **Change ID column**: shown by default in monospace with Jujutsu's shortest unique prefix accented, SpeedSearch support, and an amber warning icon + `??` marker for divergent changes.
+* **jj-native labels and refs**: the working copy is marked with `@`, conflicted commits show a red `conflict` pill, and empty or undescribed changes use `(empty)` and `(no description set)` formatting just like `jj log`.
+* **Toggleable highlighters**: highlight the working copy (`@`), conflicted commits, and dim immutable history so active mutable work stands out cleanly from immutable bedrock.
+* **Merge commit diffs**: selecting a merge commit displays per-parent diffs in the changed-files pane.
 
 ![Commit log](screenshots/vcs-log-view.png)
 
-Clicking on a commit will show the details and changed files. Double-clicking on a file will show the diff.
+Clicking on a commit shows its details and changed files. Double-clicking on a file opens the diff.
 
 ![Viewing changes from a specific commit](screenshots/vcs-log-diff.png)
 
@@ -68,28 +72,40 @@ The default "Copy Revision Number" action will copy the **commit** ID. When usin
 
 ### Commit log actions
 
-Right-clicking a commit in the Jujutsu log opens a context menu with common Jujutsu operations:
+Right-clicking one or more commits in the Jujutsu log opens a context menu with common Jujutsu operations. Every mutating action runs in the background and shows a notification with one-click **Undo** (backed by `jj op restore`):
 
-* **Edit** — switch the working copy to the selected commit (`jj edit`).
-* **New Change Here** — create a new empty change on top of the selected commit (`jj new`).
-* **Describe...** (`F2`) — edit the commit description (`jj describe`).
-* **Split Commit...** — interactively split the commit into two commits (`jj split`).
-* **Abandon** — abandon the selected commit (`jj abandon`).
+* **Edit** — switch the working copy (`@`) to the selected mutable commit (`jj edit`).
+* **New Change Here / New Merge Change** — create a new empty change on top of a single selected commit, or select two or more commits to create a merge commit with all of them as parents (`jj new`).
+* **Describe...** (`F2`) — edit commit descriptions in a non-modal workflow with live diffs (`jj describe`).
+* **Split Commit...** — open the interactive two-pane split dialog (`jj split`).
+* **Abandon** — abandon one or more selected mutable commits (`jj abandon`).
 
 ![Commit log context menu actions](screenshots/vcs-log-actions.png)
 
+### Describing commits
+
+Pressing `F2` or selecting **Describe...** opens a non-modal Describe dialog tailored to Jujutsu:
+
+* **Full commit editor**: uses IntelliJ's Commit Message editor with 50/72-character guides, spellcheck, message history, diff-aware completion, and a live subject-length meter.
+* **Live diff and context**: displays the commit's changed files and an inline diff preview (collapsing into a slim bar for empty changes), along with the shortest-prefix Change ID, `@` / bookmark / conflict / divergent badges, and parent/child title breadcrumbs.
+* **Single or multiple commits**: select multiple commits in the log to step through and describe them in order, or toggle bulk mode to apply the same message to all selected commits — with atomic Undo via `jj op restore`.
+
 ### Splitting a commit
 
-Selecting **Split Commit...** from the log context menu opens a two-pane dialog to split a commit into **First Commit (Earlier)** on the left and **Second Commit (Remainder)** on the right.
+Selecting **Split Commit...** from the log context menu opens an interactive two-pane dialog to divide a commit into **First Commit (Earlier)** on the left and **Second Commit (Remainder)** on the right:
 
-* Enter commit descriptions for each side in the text areas at the top.
-* Move whole files between commits using the `→` / `←` buttons (or **Move All**).
-* Move individual hunks by clicking a hunk's gutter icon in either diff pane; partially split files are marked `(partial)`.
-* Use **Swap Commits** to swap the two sides, or check **Parallel siblings (`--parallel`)** to create the two commits as siblings instead of parent and child.
+* **Independent commit messages**: write descriptions for both commits in the text areas at the top.
+* **Whole-file or per-hunk control**: move entire files between commits with `→` / `←` (or **Move All**), or move individual hunks by clicking a hunk's gutter icon directly in either synchronized diff pane. Partially split files are marked `(partial)`.
+* **Flexible layout**: use **Swap Commits** to flip the two sides, or check **Parallel siblings (`--parallel`)** to create the two commits as parallel siblings instead of parent and child.
 
-Click **Split** to apply the split.
+Click **Split** to apply (with one-click Undo via `jj op restore`).
 
 ![Splitting a commit](screenshots/vcs-split-commit.png)
+
+You can also split directly from the log's changed-files tree by right-clicking selected files or directories:
+
+* **Move to New Change After** — immediately extracts the selected files into a new child change inserted right after the commit.
+* **Split Selected Files into New Commit...** — opens the Split Commit dialog with the selected files pre-populated in the first commit.
 
 ## Creating commits
 
@@ -98,6 +114,10 @@ Selvejj identifies itself as a DVCS and so will use the non-modal Commit tool wi
 ![Committing changes](screenshots/vcs-commit.png)
 
 You can commit an entire file by selecting its checkbox. Committing hunks is also supported: open the diff view for the file and select the hunks/lines you want to commit.
+
+### Rolling back changes
+
+IntelliJ's standard **Rollback** action (`Ctrl+Alt+Z` / `Cmd+Opt+Z`, or from the Commit tool window) is backed by `jj restore`. It reverts modified files, recreates deleted files, removes newly added files, and undoes moves/renames.
 
 ## Annotate a file
 

@@ -15,22 +15,25 @@ The plugin is [available on the JetBrains Marketplace](https://plugins.jetbrains
 The best way to install it is to use the IDE's built-in plugin manager and search for Selvejj.
 Go to Settings > Plugins > Marketplace and search for Selvejj.
 
-## Current features (v0.5.1)
+## Current features
 
-* View the jj log in the VCS log window
-  * Branches are grouped by remote in the Branch filter.
-  * Branch refs use the IDE's VCS colors for easier navigation.
-* Create new jj commits from entire files or selected hunks
-* Annotate (blame) files
+* **Commit log**: A jj-native VCS Log with Change IDs (shortest unique prefixes), `@` and `conflict` badges, remote-grouped bookmarks, dimmed immutable history, and per-parent merge diffs.
+* **History editing**: Edit, describe single or multiple commits (with live diff), create new changes (including merge commits), and abandon directly from the log — all with one-click Undo via `jj op restore`.
+* **Working copy**: Commit entire files or selected hunks from the Commit tool window, inspect diffs, and roll back changes via `jj restore`.
+* **Editor integration**: Gutter annotations (blame) with Change IDs, automatic `.jj` state refresh, and co-located Git repository support.
+* **Interactive commit splitting**: A two-pane split UI with live synchronized diffs — write independent commit messages for both sides, move whole files or click gutter icons to move individual hunks, swap sides, or create `--parallel` siblings. Also includes file-tree shortcuts to split selected files or extract them into a new change right after the commit.
 
-See the [changelog](changelog.md) for the complete release history.
+## Design goals
+
+* **Fast on large repositories**: Performance is a first-class priority — for example, the commit log is several times faster than the "Jujutsu VCS Integration" plugin.
+* **IDE-native where it fits**: Stick to JetBrains' built-in VCS UI (log, commit window, diff viewer, annotations) wherever it maps naturally to Jujutsu, so existing muscle memory keeps working.
+* **Purpose-built UI for what makes `jj` special**: Where Jujutsu offers workflows without a great Git-UI equivalent — like splitting a commit — invest in tailored, intuitive interfaces that make those operations feel effortless.
+* **Built for stacked workflows**: Prioritize trunk-based development with stacks and megamerges over branch-heavy, pull-request-centric workflows.
 
 ## Planned features
 
-* Support advanced commit features
-  * Amend
-* Editing changes - reword, abandon, split, merge and so on
-* Bookmark support
+* More history rewriting in the log — rebase, squash, absorb, amend
+* Bookmark management
 * Repository creation/import
 * Multiple working copies
-* Multiple .jj repositories per project
+* Multiple `.jj` repositories per project
