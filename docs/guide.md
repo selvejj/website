@@ -10,8 +10,9 @@ Screenshots on this page are from IntelliJ IDEA.
 Given the very early stage of the project, only a small set of features are supported.
 
 1. Ability to create new commits at the current parent of the working copy, including commits containing selected hunks.
-2. Ability to view the commit log and diffs from the commit log.
-3. View diffs of the current working copy.
+2. Ability to view the commit log and diffs from the commit log, including Change IDs, bookmarks, and diverging heads.
+3. Common Jujutsu actions directly from the commit log (`edit`, `new`, `describe`, `split`, `abandon`).
+4. View diffs of the current working copy.
 
 ## Limitations
 
@@ -51,7 +52,7 @@ See the [IntelliJ IDEA documentation on changing VCS associations](https://www.j
 
 ## Viewing the commit log
 
-`View -> Tool Window -> Jujutsu` will show the commit log, including diverging heads.
+`View -> Tool Window -> Jujutsu` will show the commit log, including diverging heads, bookmarks, the `@` working-copy indicator, and a Change ID column with shortest unique prefixes highlighted.
 
 ![Commit log](screenshots/vcs-log-view.png)
 
@@ -64,6 +65,31 @@ Clicking on a commit will show the details and changed files. Double-clicking on
 The default "Copy Revision Number" action will copy the **commit** ID. When using jj, in most cases you are interested in the **change** ID. Use the "Copy Change ID" action in the log view to copy that.
 
 ![Copying a change ID](screenshots/vcs-copy-change.png)
+
+### Commit log actions
+
+Right-clicking a commit in the Jujutsu log opens a context menu with common Jujutsu operations:
+
+* **Edit** — switch the working copy to the selected commit (`jj edit`).
+* **New Change Here** — create a new empty change on top of the selected commit (`jj new`).
+* **Describe...** (`F2`) — edit the commit description (`jj describe`).
+* **Split Commit...** — interactively split the commit into two commits (`jj split`).
+* **Abandon** — abandon the selected commit (`jj abandon`).
+
+![Commit log context menu actions](screenshots/vcs-log-actions.png)
+
+### Splitting a commit
+
+Selecting **Split Commit...** from the log context menu opens a two-pane dialog to split a commit into **First Commit (Earlier)** on the left and **Second Commit (Remainder)** on the right.
+
+* Enter commit descriptions for each side in the text areas at the top.
+* Move whole files between commits using the `→` / `←` buttons (or **Move All**).
+* Move individual hunks by clicking a hunk's gutter icon in either diff pane; partially split files are marked `(partial)`.
+* Use **Swap Commits** to swap the two sides, or check **Parallel siblings (`--parallel`)** to create the two commits as siblings instead of parent and child.
+
+Click **Split** to apply the split.
+
+![Splitting a commit](screenshots/vcs-split-commit.png)
 
 ## Creating commits
 
