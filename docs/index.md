@@ -15,6 +15,23 @@ The plugin is [available on the JetBrains Marketplace](https://plugins.jetbrains
 The best way to install it is to use the IDE's built-in plugin manager and search for Selvejj.
 Go to Settings > Plugins > Marketplace and search for Selvejj.
 
+### Development channel
+
+To try newer features before a tagged release, you can subscribe to the `development` release channel:
+
+1. Open the IDE **Settings** and go to **Plugins**.
+2. Click the gear icon (⚙) at the top of the Plugins panel and select **Manage Plugin Repositories...**.
+3. Click **+** and enter:
+
+    ```
+    https://plugins.jetbrains.com/plugins/development/28081
+    ```
+
+4. Click **OK** to save.
+5. In the **Marketplace** tab, search for **Selvejj** to install (or update from the **Installed** tab).
+
+See the [JetBrains documentation on custom release channels](https://plugins.jetbrains.com/docs/marketplace/custom-release-channels.html) for more details.
+
 ## Current features
 
 * **Commit log**: A jj-native VCS Log with Change IDs (shortest unique prefixes), `@` and `conflict` badges, remote-grouped bookmarks, dimmed immutable history, and per-parent merge diffs.
